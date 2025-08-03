@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Q&A Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #89f7fe, #66a6ff);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #004aad;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    main {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #1e7e34;
+    }
+    .answer-box {
+      margin-top: 20px;
+      padding: 18px;
+      background-color: #e3f2fd;
+      border-left: 6px solid #2196f3;
+      border-radius: 8px;
+      font-size: 18px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📘 Student Q&A Website</h1>
+    <p>Type your question and hear the answer instantly</p>
+  </header>
+  <main>
+    <input type="text" id="questionInput" placeholder="e.g., What is gravity?">
+    <button onclick="getAnswer()">Get Answer</button>
+    <div class="answer-box" id="answerBox">Your answer will appear here...</div>
+  </main>
+
+  <script>
+    const answerBox = document.getElementById('answerBox');
+
+    function getAnswer() {
+      const question = document.getElementById('questionInput').value.toLowerCase().trim();
+      let answer = "❌ Sorry, I don't know the answer to that.";
+
+      const qa = {
+        "what is photosynthesis": "Photosynthesis is the process by which green plants use sunlight to make food from carbon dioxide and water.",
+        "who discovered gravity": "Sir Isaac Newton discovered gravity after observing an apple fall from a tree.",
+        "what is the capital of india": "The capital of India is New Delhi.",
+        "who invented light bulb": "Thomas Edison is credited with inventing the light bulb.",
+        "what is water cycle": "The water cycle includes evaporation, condensation, precipitation, and collection.",
+        "what is mitosis": "Mitosis is a process where one cell divides into two identical daughter cells.",
+        "what is evaporation": "Evaporation is the process where liquid water turns into vapor due to heat.",
+        "what is democracy": "Democracy is a system of government where the citizens exercise power by voting.",
+        "what is gravity": "Gravity is the force that pulls everything towards the center of the Earth.",
+        "what is an atom": "An atom is the smallest unit of matter, consisting of protons, neutrons, and electrons.",
+        "who wrote ramayana": "The Ramayana was written by the sage Valmiki.",
+        "who discovered india": "India was discovered by Vasco da Gama when he reached Calicut in 1498.",
+        "what is computer": "A computer is an electronic device used to store, process, and retrieve data.",
+        "who is the president of india": "As of 2025, the President of India is Droupadi Murmu.",
+        "what is climate change": "Climate change refers to long-term shifts in temperatures and weather patterns, often due to human activities."
+      };
+
+      if (qa[question]) {
+        answer = qa[question];
+      }
+
+      answerBox.innerText = answer;
+      speakAnswer(answer);
+    }
+
+    function speakAnswer(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-IN";
+      window.speechSynthesis.cancel(); // Stop any previous speech
+      window.speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
